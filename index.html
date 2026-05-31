@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ターミ打ル</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <button class="sound-toggle" id="soundToggleButton" type="button" aria-pressed="false">SOUND ON</button>
+    <main class="app">
+      <section class="screen start-screen" id="startScreen">
+        <div class="terminal-window start-window">
+          <div class="window-bar" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="start-content">
+            <p class="prompt-line">$ ./termidal --play</p>
+            <h1>ターミ打ル</h1>
+            <p class="lead">
+              流れてくるファイルやフォルダが消える前に、表示されたターミナルコマンドを入力。
+            </p>
+            <button class="primary-button" id="startButton" type="button">START</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen play-screen hidden" id="playScreen" aria-live="polite">
+        <div class="game-board">
+          <header class="top-meter">
+            <div class="time-block">
+              <span class="meter-label">TIME</span>
+              <strong id="timeDisplay">60</strong>
+              <span class="meter-unit">sec</span>
+            </div>
+            <div class="chain-block">
+              <span class="meter-label">CHAIN</span>
+              <strong id="chainDisplay">0</strong>
+            </div>
+          </header>
+
+          <div class="stage" id="stage">
+            <div class="lane-sign">
+              <span>~/develop/termidal</span>
+              <span id="feedbackText">type the command</span>
+            </div>
+
+            <div class="belt" id="belt">
+              <div class="belt-rail" aria-hidden="true"></div>
+              <div class="runner" id="runner">
+                <div class="runner-plate" aria-hidden="true"></div>
+                <div class="terminal-icon folder" id="runnerIcon" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <section class="problem-panel" aria-label="現在のお題">
+              <p class="description" id="descriptionText">ディレクトリを移動する</p>
+              <div class="command-line" id="commandLine" aria-label="入力するコマンド"></div>
+              <p class="input-line" id="typedLine">
+                <span class="prompt">$</span>
+                <span id="typedText"></span>
+                <span class="cursor" aria-hidden="true"></span>
+              </p>
+            </section>
+          </div>
+
+          <footer class="bottom-status">
+            <div class="status-cell">
+              <span>SCORE</span>
+              <strong id="scoreDisplay">0</strong>
+            </div>
+            <div class="status-cell">
+              <span>MISS</span>
+              <strong id="missDisplay">0</strong>
+            </div>
+            <div class="status-cell">
+              <span>LAST</span>
+              <strong id="lastPointsDisplay">+0</strong>
+            </div>
+          </footer>
+        </div>
+      </section>
+
+      <section class="screen result-screen hidden" id="resultScreen">
+        <div class="terminal-window result-window">
+          <div class="window-bar" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="result-content">
+            <p class="prompt-line">$ cat result.log</p>
+            <h2>RESULT</h2>
+            <div class="result-grid">
+              <div>
+                <span>SCORE</span>
+                <strong id="finalScore">0</strong>
+              </div>
+              <div>
+                <span>SUCCESS</span>
+                <strong id="finalSuccess">0</strong>
+              </div>
+              <div>
+                <span>MISS</span>
+                <strong id="finalMiss">0</strong>
+              </div>
+              <div>
+                <span>BEST CHAIN</span>
+                <strong id="finalBestChain">0</strong>
+              </div>
+            </div>
+            <p class="result-message" id="resultMessage"></p>
+            <section class="review-panel" aria-label="今回の復習">
+              <h3>REVIEW</h3>
+              <div class="review-list" id="reviewList"></div>
+            </section>
+            <button class="primary-button" id="retryButton" type="button">RETRY</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
